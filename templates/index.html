@@ -1750,7 +1750,7 @@ if(supportForm)supportForm.addEventListener("submit",async e=>{
 
 (()=> {
  const incognito=$("incognitoButton"),value=$("incognitoValue"),search=$("searchInput");
- if(incognito&&value)incognito.addEventListener("click",()=>{const on=value.value!=="1";value.value=on?"1":"0";incognito.classList.toggle("active",on);incognito.textContent=on?"♙  Incognito is on":"♙  Incognito";});
+ // Incognito is bound once by the reliable homepage controls below.
  const ai=$("aiModeButton");if(ai)ai.addEventListener("click",openAIMode);
  const voice=$("voiceSearch");if(voice&&search)voice.addEventListener("click",()=>{const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){alert("Voice search is not supported by this browser.");return;}const rec=new S();rec.lang="en-GH";rec.interimResults=false;voice.textContent="…";rec.onresult=e=>{search.value=e.results[0][0].transcript;search.form.requestSubmit();};rec.onerror=()=>voice.textContent="🎙";rec.onend=()=>voice.textContent="🎙";rec.start();});
  const visual=$("visualSearch");if(visual&&search)visual.addEventListener("click",()=>{const type=search.form.querySelector('[name="search_type"]');if(type)type.value="images";search.placeholder="Search for images…";search.focus();});
