@@ -573,6 +573,7 @@ def support_page():
 
 
 
+
 def paystack_request(path, payload=None, method="GET"):
     secret = os.environ.get("PAYSTACK_SECRET_KEY")
 
@@ -591,6 +592,7 @@ def paystack_request(path, payload=None, method="GET"):
             "Authorization": f"Bearer {secret}",
             "Content-Type": "application/json",
             "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
         },
     )
 
@@ -606,6 +608,7 @@ def paystack_request(path, payload=None, method="GET"):
     except URLError as error:
         print("PAYSTACK CONNECTION ERROR:", str(error))
         raise RuntimeError("Could not connect to Paystack. Please try again.")
+
 
 
 @app.route("/support/initialize", methods=["POST"])
