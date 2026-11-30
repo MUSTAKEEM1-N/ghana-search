@@ -940,7 +940,8 @@ footer{background:var(--surface2);border-color:var(--line)}
 <button class="mobile-tab-count" id="mobileTabCount" type="button" aria-label="Show tabs">1</button>
 <button class="new-browser-tab" id="newBrowserTab" type="button" title="New tab">+</button>
 <button class="mobile-menu-button" type="button" id="mobileMenuButton" aria-label="Open menu">⋮</button>
-<nav class="mobile-quick-menu" id="mobileQuickMenu"><button type="button" id="mobileOpenSettings">⚙ Search settings</button><a href="/discover">Discover</a><a href="/support">Support the Creator</a><a href="#history">Search history</a><button type="button" id="mobileThemeChoice">Toggle appearance</button><a href="/health">Service status</a></nav>
+<nav class="mobile-quick-menu" id="mobileQuickMenu"><button type="button" id="mobileOpenSettings">⚙ Search settings</button>
+<button type="button" id="mobileInstallAppButton">⬇ Install GHANA SEARCH</button><a href="/discover">Discover</a><a href="/support">Support the Creator</a><a href="#history">Search history</a><button type="button" id="mobileThemeChoice">Toggle appearance</button><a href="/health">Service status</a></nav>
 </div>
 <div class="mobile-tab-grid" id="mobileTabGrid"></div>
 
@@ -958,6 +959,7 @@ footer{background:var(--surface2);border-color:var(--line)}
 <a href="/discover">Discover</a>
 <a href="/support">Support the Creator</a>
 <button type="button" id="openSettings">Search settings</button>
+<button type="button" id="installAppButton">⬇ Install GHANA SEARCH</button>
 <button type="button" id="menuTheme">Appearance: light/dark</button>
 <a href="#history">Search history</a>
 <a href="/health" target="_blank" rel="noopener">Service status</a>
@@ -2271,5 +2273,40 @@ window.addEventListener("load", function () {
  render();const saved=read("gs-theme","light"),dark=saved==="dark"||(saved==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",dark);document.documentElement.dataset.theme=dark?"dark":"light";const b=$("themeToggle");if(b){b.textContent=dark?"☀":"☾";b.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode")}
 })();
 </script>
+
+<script>
+(()=>{
+ let installPrompt=null;
+ const buttons=[document.getElementById("installAppButton"),document.getElementById("mobileInstallAppButton")].filter(Boolean);
+ const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+ const hideButtons=()=>buttons.forEach(button=>{button.hidden=true;});
+ if(isStandalone()) hideButtons();
+ window.addEventListener("beforeinstallprompt",event=>{
+   event.preventDefault();
+   installPrompt=event;
+   buttons.forEach(button=>{button.hidden=false;button.textContent="⬇ Install GHANA SEARCH";});
+ });
+ window.addEventListener("appinstalled",()=>{
+   installPrompt=null;
+   hideButtons();
+ });
+ buttons.forEach(button=>button.addEventListener("click",async()=>{
+   if(isStandalone()){hideButtons();return;}
+   if(installPrompt){
+     installPrompt.prompt();
+     try{await installPrompt.userChoice;}catch(error){}
+     installPrompt=null;
+     return;
+   }
+   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+   if(isIOS){
+     alert("To install GHANA SEARCH: tap the Share button in Safari, then choose 'Add to Home Screen'.");
+   }else{
+     alert("To install GHANA SEARCH, open your browser menu and choose 'Install app' or 'Add to Home screen'. If that option is missing, open the site over HTTPS and try again.");
+   }
+ }));
+})();
+</script>
+
 </body>
 </html>
