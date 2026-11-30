@@ -548,6 +548,14 @@ def api_discover():
                     row["topic"] = "World"
                 feed.append(row)
         feed = deduplicate(feed)
+        # DDGS can return only one or two stories even when the homepage
+        # needs a full feed. Top up with Google News RSS before responding.
+        if len(feed) < 12:
+            try:
+                rss_items = fetch_discover_rss(region_code, page=page)
+                feed = deduplicate(feed + rss_items)
+            except Exception as rss_exc:
+                logger.warning("Discover RSS top-up failed: %r", rss_exc)
         if feed:
             return jsonify(items=feed[:18], message="")
         logger.warning("Discover primary provider returned no stories; trying RSS fallback.")
