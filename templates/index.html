@@ -843,92 +843,6 @@ body.christmas-mode .ai-mode-message .ai-sources a{color:#9ed3ad}
 .mobile-quick-menu.open{position:fixed!important;right:10px!important;bottom:72px!important;top:auto!important;z-index:100002!important;display:flex!important;flex-direction:column!important;pointer-events:auto!important}
 body.ai-mode-open .browser-tabs{display:none!important}
 }
-
-/* GHANA SEARCH Chrome-inspired homepage v1 — original Ghanaian black, white and gold identity */
-:root{
-  --bg:#ffffff;--surface:#ffffff;--surface2:#f7f6f2;--text:#202124;
-  --muted:#70757a;--line:#e7e3d8;--gold:#b18b32;--gold2:#d7bd75;
-  --shadow:0 3px 16px rgba(32,33,36,.10);
-}
-:root.dark{
-  --bg:#111315;--surface:#191c20;--surface2:#22262b;--text:#f3f3f3;
-  --muted:#aeb4bb;--line:#343a40;--gold:#d6b65e;--gold2:#a8893c;
-  --shadow:0 5px 22px rgba(0,0,0,.34);
-}
-body{background:var(--bg);color:var(--text)}
-.topbar{max-width:1440px;margin:0 auto;min-height:66px;padding:0 30px;border-bottom:1px solid var(--line)}
-.brand{gap:11px;font-weight:800;letter-spacing:1.1px}
-.brand-mark{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:11px;display:grid;place-items:center;color:var(--gold);font-size:13px;font-weight:900}
-.icon-btn{color:var(--text)}
-.home-hero{min-height:calc(100svh - 235px);padding:44px 0 28px;justify-content:center}
-.logo-word{font-size:clamp(43px,7vw,76px);font-weight:800;letter-spacing:-3.4px;color:var(--text);margin:0 0 9px}
-.logo-word span{color:var(--gold);background:none;-webkit-text-fill-color:currentColor}
-.tagline{font-size:14px;letter-spacing:.45px;color:var(--muted);margin:0 0 30px}
-.search-form{width:min(100%,650px)}
-.search-shell{height:58px;border:1px solid var(--line);border-radius:999px;padding:0 19px;gap:13px;background:var(--surface);box-shadow:0 2px 10px rgba(0,0,0,.045)}
-.search-shell:hover,.search-shell:focus-within{border-color:var(--gold2);box-shadow:var(--shadow)}
-.search-shell input{font-size:16px;color:var(--text)}
-.search-symbol:before{border-color:var(--muted)}
-.search-symbol:after{background:var(--muted)}
-.clear-btn{color:var(--muted)}
-.suggestions{top:62px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
-.suggestions button{color:var(--text)}
-.home-language-row{gap:17px;margin:23px 0 0;color:var(--muted);font-size:13px}
-.home-language-row .language-name{border:0;background:transparent;color:var(--gold);font:inherit;cursor:pointer;padding:3px}
-.home-language-row .language-name:hover{text-decoration:underline}
-.home-mode-actions{display:flex;justify-content:center;gap:10px;margin-top:20px}
-.mode-pill{height:38px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--text);font-size:13px;font-weight:600;cursor:pointer}
-.mode-pill.active{border-color:var(--gold);background:rgba(177,139,50,.12);outline:0;color:var(--gold)}
-.home-extra-actions{display:flex;gap:10px;margin-top:19px}
-.primary-btn,.secondary-btn{border-radius:999px;padding:10px 19px;font-weight:650}
-.primary-btn{background:var(--gold);border-color:var(--gold);color:#171717}
-.primary-btn:hover{filter:brightness(1.06);box-shadow:0 2px 8px rgba(177,139,50,.22)}
-.secondary-btn{background:var(--surface2);border-color:var(--line);color:var(--text)}
-.shortcuts-panel{width:min(100%,650px);margin:31px auto 0;padding:16px 14px;background:transparent;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.shortcuts-row{display:flex;justify-content:center;gap:clamp(12px,3vw,25px);overflow-x:auto;scrollbar-width:none;padding:3px 2px}
-.shortcuts-row::-webkit-scrollbar{display:none}
-.shortcut{flex:0 0 82px;display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--muted);text-decoration:none;font-size:12px;white-space:nowrap;border:0;background:transparent;padding:5px 2px;cursor:pointer}
-.shortcut:hover{color:var(--gold)}
-.shortcut-icon{width:54px;height:54px;border:1px solid var(--line);border-radius:17px;display:grid;place-items:center;background:var(--surface2);color:var(--gold);font-size:23px;font-weight:800;transition:transform .18s,background .18s}
-.shortcut:hover .shortcut-icon{transform:translateY(-2px);background:rgba(177,139,50,.10);border-color:var(--gold2)}
-.shortcut span:last-child{max-width:82px;overflow:hidden;text-overflow:ellipsis}
-.add-shortcut .shortcut-icon{font-size:26px;color:var(--gold)}
-.home-feed{max-width:1000px;margin:0 auto;padding:18px 0 40px}
-.home-feed-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.home-feed-head h2{font-size:19px;font-weight:700;color:var(--text)}
-.home-feed-head p{color:var(--muted)}
-.home-feed-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.home-story{border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow:hidden}
-.home-story:hover{box-shadow:var(--shadow)}
-.home-story h3{color:var(--text);font-weight:650}
-.home-story p{color:var(--muted)}
-.home-story-meta{color:var(--gold)}
-.home-feed-status{color:var(--muted)}
-footer{background:var(--surface2);border-color:var(--line)}
-.footer-links a{color:var(--gold)}
-@media(max-width:650px){
-  .topbar{padding:0 14px;min-height:58px}
-  .home-hero{min-height:calc(100svh - 185px);padding:28px 0 22px}
-  .logo-word{font-size:clamp(39px,11vw,58px);letter-spacing:-2.4px;margin:0 0 8px}
-  .tagline{display:block;font-size:12px;margin-bottom:23px}
-  .search-form{width:100%}
-  .search-shell{height:54px;padding:0 15px}
-  .home-language-row{gap:9px 15px;margin-top:20px;font-size:12px}
-  .home-mode-actions{gap:8px;margin-top:15px}
-  .mode-pill{height:36px;padding:0 13px;font-size:12px}
-  .home-extra-actions{display:flex;margin-top:15px}
-  .shortcuts-panel{margin-top:23px;padding:13px 8px;border-radius:17px}
-  .shortcuts-row{justify-content:flex-start;gap:11px}
-  .shortcut{flex-basis:70px;font-size:11px}
-  .shortcut-icon{width:48px;height:48px;border-radius:15px;font-size:21px}
-  .home-feed{padding:12px 0 30px}
-  .home-feed-head{display:flex}
-  .home-feed-head h2{font-size:17px}
-  .home-feed-head p{font-size:12px}
-  .home-feed-grid{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){.shortcut-icon{transition:none}}
-
 </style>
 </head>
 
@@ -1370,7 +1284,11 @@ $("saveSettings").addEventListener("click",()=>{
 });
 
 const clearHomeSearch=$("clearHomeSearch");
-if(clearHomeSearch)clearHomeSearch.addEventListener("click",()=>{const field=$("searchInput");if(field){field.value="";field.focus();}});
+if(clearHomeSearch)clearHomeSearch.addEventListener("click",()=>{
+    const field=$("searchInput");
+    if(field){field.value="";field.focus();}
+});
+
 const input=$("searchInput");
 const suggestionBox=$("suggestions");
 
@@ -1386,14 +1304,16 @@ if(input&&suggestionBox){
         activeSuggestion=-1;
     }
 
-    function chooseSuggestion(value){
+    function submitSearch(value, category="all"){
         input.value=value;
+        const typeField=input.form?.querySelector('input[name="search_type"]');
+        if(typeField)typeField.value=category;
         closeSuggestions();
-        input.form.requestSubmit();
+        input.form?.requestSubmit();
     }
 
     function highlightSuggestion(index){
-        const buttons=[...suggestionBox.querySelectorAll("button")];
+        const buttons=[...suggestionBox.querySelectorAll(".suggestion-phrase")];
         if(!buttons.length)return;
         activeSuggestion=(index+buttons.length)%buttons.length;
         buttons.forEach((button,i)=>{
@@ -1408,6 +1328,93 @@ if(input&&suggestionBox){
         input.focus();
     });
 
+    function makeSuggestionRow(phrase){
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="suggestion-phrase";
+        button.setAttribute("role","option");
+        button.setAttribute("aria-selected","false");
+
+        const icon=document.createElement("span");
+        icon.className="suggestion-search-icon";
+        icon.setAttribute("aria-hidden","true");
+        icon.textContent="⌕";
+
+        const text=document.createElement("span");
+        text.className="suggestion-text";
+        text.textContent=phrase;
+
+        const action=document.createElement("span");
+        action.className="suggestion-fill";
+        action.textContent="↖";
+        action.setAttribute("aria-hidden","true");
+
+        button.append(icon,text,action);
+        button.addEventListener("mousedown",e=>e.preventDefault());
+        button.addEventListener("click",()=>submitSearch(phrase));
+        return button;
+    }
+
+    function renderSuggestions(phrases, query){
+        suggestionBox.innerHTML="";
+        activeSuggestion=-1;
+
+        const cleaned=[];
+        const seen=new Set();
+        (phrases||[]).forEach(value=>{
+            const phrase=String(value||"").trim();
+            const key=phrase.toLowerCase();
+            if(phrase && key!==query.toLowerCase() && !seen.has(key)){
+                seen.add(key);
+                cleaned.push(phrase);
+            }
+        });
+
+        cleaned.slice(0,7).forEach(phrase=>{
+            suggestionBox.appendChild(makeSuggestionRow(phrase));
+        });
+
+        if(query.length>=2){
+            const divider=document.createElement("div");
+            divider.className="suggestion-divider";
+            suggestionBox.appendChild(divider);
+
+            const categoryRow=document.createElement("div");
+            categoryRow.className="suggestion-category-row";
+
+            const label=document.createElement("span");
+            label.className="suggestion-category-label";
+            label.textContent="Search in";
+            categoryRow.appendChild(label);
+
+            [
+                {name:"News",type:"news",icon:"▤"},
+                {name:"Images",type:"images",icon:"▧"},
+                {name:"Videos",type:"videos",icon:"▶"}
+            ].forEach(item=>{
+                const button=document.createElement("button");
+                button.type="button";
+                button.className="suggestion-category";
+                button.innerHTML=`<span aria-hidden="true">${item.icon}</span> ${item.name}`;
+                button.addEventListener("mousedown",e=>e.preventDefault());
+                button.addEventListener("click",()=>submitSearch(query,item.type));
+                categoryRow.appendChild(button);
+            });
+
+            suggestionBox.appendChild(categoryRow);
+
+            const webButton=document.createElement("button");
+            webButton.type="button";
+            webButton.className="suggestion-search-all";
+            webButton.textContent="Search the web for “"+query+"”";
+            webButton.addEventListener("mousedown",e=>e.preventDefault());
+            webButton.addEventListener("click",()=>submitSearch(query,"all"));
+            suggestionBox.appendChild(webButton);
+        }
+
+        suggestionBox.classList.toggle("show",suggestionBox.children.length>0);
+    }
+
     input.addEventListener("input",()=>{
         clearTimeout(timer);
         const q=input.value.trim();
@@ -1419,56 +1426,56 @@ if(input&&suggestionBox){
             return;
         }
 
+        // Show the search-type shortcuts immediately while phrase suggestions load.
+        renderSuggestions([],q);
+
         timer=setTimeout(async()=>{
             if(suggestionCache.has(q)){
-                renderSuggestions(suggestionCache.get(q));
+                renderSuggestions(suggestionCache.get(q),q);
                 return;
             }
             try{
-                const r=await fetch("/suggestions?q="+encodeURIComponent(q));
-                const d=await r.json();
+                const response=await fetch("/suggestions?q="+encodeURIComponent(q));
+                if(!response.ok)throw new Error("Suggestions request failed");
+                const data=await response.json();
                 if(q!==latestQuery)return;
-                const phrases=d.suggestions||[];
+                const phrases=data.suggestions||[];
                 suggestionCache.set(q,phrases);
-                if(suggestionCache.size>60)suggestionCache.delete(suggestionCache.keys().next().value);
-                renderSuggestions(phrases);
-            }catch(e){
-                closeSuggestions();
+                if(suggestionCache.size>60){
+                    suggestionCache.delete(suggestionCache.keys().next().value);
+                }
+                renderSuggestions(phrases,q);
+            }catch(error){
+                if(q===latestQuery)renderSuggestions([],q);
             }
-        },120);
+        },180);
     });
 
-    function renderSuggestions(phrases){
-        suggestionBox.innerHTML="";
-        activeSuggestion=-1;
-        phrases.forEach(phrase=>{
-            const b=document.createElement("button");
-            b.type="button";
-            b.setAttribute("role","option");
-            b.setAttribute("aria-selected","false");
-            b.textContent=phrase;
-            b.addEventListener("mousedown",e=>e.preventDefault());
-            b.addEventListener("click",()=>chooseSuggestion(phrase));
-            suggestionBox.appendChild(b);
-        });
-        suggestionBox.classList.toggle("show",suggestionBox.children.length>0);
-    }
-
-    input.addEventListener("keydown",e=>{
-        const buttons=suggestionBox.querySelectorAll("button");
-        if(e.key==="ArrowDown"&&buttons.length){
-            e.preventDefault();highlightSuggestion(activeSuggestion+1);
-        }else if(e.key==="ArrowUp"&&buttons.length){
-            e.preventDefault();highlightSuggestion(activeSuggestion<=0?buttons.length-1:activeSuggestion-1);
-        }else if(e.key==="Enter"&&activeSuggestion>=0&&buttons[activeSuggestion]){
-            e.preventDefault();chooseSuggestion(buttons[activeSuggestion].textContent);
-        }else if(e.key==="Escape"){
+    input.addEventListener("keydown",event=>{
+        const buttons=suggestionBox.querySelectorAll(".suggestion-phrase");
+        if(event.key==="ArrowDown"&&buttons.length){
+            event.preventDefault();
+            highlightSuggestion(activeSuggestion+1);
+        }else if(event.key==="ArrowUp"&&buttons.length){
+            event.preventDefault();
+            highlightSuggestion(activeSuggestion<=0?buttons.length-1:activeSuggestion-1);
+        }else if(event.key==="Enter"&&activeSuggestion>=0&&buttons[activeSuggestion]){
+            event.preventDefault();
+            submitSearch(buttons[activeSuggestion].querySelector(".suggestion-text").textContent);
+        }else if(event.key==="Escape"){
             closeSuggestions();
         }
     });
 
-    document.addEventListener("click",e=>{
-        if(!e.target.closest(".search-form"))closeSuggestions();
+    document.addEventListener("click",event=>{
+        if(!event.target.closest(".search-form"))closeSuggestions();
+    });
+
+    input.addEventListener("focus",()=>{
+        const q=input.value.trim();
+        if(q.length>=2 && !suggestionBox.classList.contains("show")){
+            input.dispatchEvent(new Event("input",{bubbles:true}));
+        }
     });
 }
 

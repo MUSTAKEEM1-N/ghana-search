@@ -47,8 +47,16 @@ def clean_url(value):
         return ""
     try:
         value = str(value).strip()
+
+        # DDGS can return redirect links as relative /go/ URLs.
+        # Resolve those against DuckDuckGo so they remain clickable.
+        if value.startswith("/go/"):
+            value = "https://duckduckgo.com" + value
+
         parsed = urlparse(value)
-        return value if parsed.scheme in ("http", "https") and parsed.netloc else ""
+        if parsed.scheme in ("http", "https") and parsed.netloc:
+            return value
+        return ""
     except Exception:
         return ""
 
@@ -311,27 +319,55 @@ def home():
     error = ""
     region = session.get("region", "worldwide")
     safe = session.get("safe", "moderate")
+    incognito = False
 
     if request.method == "POST":
-        query = clean_text(request.form.get("search", ""), 300)
+        # Keep the existing website form working.
+        query = clean_text(
+            request.form.get("search")
+            or request.form.get("query")
+            or request.form.get("q")
+            or "",
+            300,
+        )
         search_type = request.form.get("search_type", "all").lower()
-        if search_type not in VALID_TYPES:
-            search_type = "all"
         region = request.form.get("region", region)
         safe = request.form.get("safe", safe)
-        if region not in REGIONS:
-            region = "worldwide"
-        if safe not in ("strict", "moderate", "off"):
-            safe = "moderate"
-        session["region"], session["safe"] = region, safe
+        incognito = request.form.get("incognito") == "1"
+    else:
+        # Also accept searches sent by GHANA BROWSER and direct search links.
+        query = clean_text(
+            request.args.get("q")
+            or request.args.get("query")
+            or request.args.get("search")
+            or "",
+            300,
+        )
+        search_type = (
+            request.args.get("search_type")
+            or request.args.get("category")
+            or "all"
+        ).lower()
+        region = request.args.get("region", region)
+        safe = request.args.get("safe", safe)
+        incognito = request.args.get("incognito") == "1"
 
-        if query:
-            results, error = search_web(query, search_type, region, safe, 1)
-            if request.form.get("incognito") != "1":
-                history = session.get("history", [])
-                history = [x for x in history if x.lower() != query.lower()]
-                history.insert(0, query)
-                session["history"] = history[:12]
+    if search_type not in VALID_TYPES:
+        search_type = "all"
+    if region not in REGIONS:
+        region = "worldwide"
+    if safe not in ("strict", "moderate", "off"):
+        safe = "moderate"
+
+    session["region"], session["safe"] = region, safe
+
+    if query:
+        results, error = search_web(query, search_type, region, safe, 1)
+        if not incognito:
+            history = session.get("history", [])
+            history = [item for item in history if item.lower() != query.lower()]
+            history.insert(0, query)
+            session["history"] = history[:12]
 
     return render_template(
         "index.html", query=query, search_type=search_type, results=results,
